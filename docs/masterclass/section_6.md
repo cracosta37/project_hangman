@@ -1230,3 +1230,215 @@ Three mechanisms are at work:
 5. **Trace the path.** Run `python run.py` from the project root, then from a completely different directory using the full file path (`python "F:\...\project_hangman\run.py"`). Both work — print `sys.path[0]` at the top of `run.py` to see *why* (it's the script's directory, not your current directory).
 
 **One‑line summary:** Empty `__init__.py` files mark `hangman/` as a side-effect-free package whose modules are imported by full dotted path, while `run.py` — the sole composition root — uses `if __name__ == "__main__":` to start the game only when executed directly, so the very same file can be imported by `test_run.py` (with `pythonpath = .` and `runpy.run_module(..., run_name="__main__")`) to verify the wiring, the order, and the guard itself.
+
+---
+---
+
+## Topic 6.5 — Interrupt Handling
+
+*Based on `docs/masterclass/_study_guide.md` (Section 6, fifth item) and the actual code in this project.*
+
+### 1. What the study guide says
+
+> **Interrupt Handling:**
+> * Handling `KeyboardInterrupt` and `EOFError` in view prompts to exit the game cleanly and restore console state if the player terminates execution prematurely (e.g., via `Ctrl+C`).
+
+Let's unpack that sentence piece by piece, using the actual code.
+
+---
+
+### 2. The two exceptions: what they are and when they happen
+
+A console game spends most of its life **blocked, waiting for the user to type**. That waiting moment is exactly where the user can "interrupt" the program. Python has two built-in exceptions for the two ways a human can do that:
+
+| Exception | Triggered by | Meaning |
+|---|---|---|
+| `KeyboardInterrupt` | Pressing **Ctrl+C** | "Stop this program right now" |
+| `EOFError` | **Ctrl+D** (Unix) / **Ctrl+Z + Enter** (Windows), or stdin being closed/exhausted (e.g., piped input that runs out) | "There is no more input coming" |
+
+Both can only occur while `input()` (or `getpass.getpass()`) is waiting. If you don't catch them, Python prints an ugly traceback and the program dies with a **non-zero exit code** — the OS treats it as a crash:
+
+```
+Traceback (most recent call last):
+  File "run.py", line 13, in <module>
+    run()
+  ...
+  File "hangman/view/console_view.py", line 27, in prompt
+    return input(message)
+KeyboardInterrupt
+```
+
+That's the "unhandled" behavior. The project's goal is to replace it with a **graceful exit**.
+
+---
+
+### 3. The pattern in the codebase
+
+All interrupt handling lives in exactly one file: `hangman/view/console_view.py`. The class has **three methods that wait for user input**, and all three use the identical pattern:
+
+**`prompt()`** (lines 25–31) — the normal text prompt:
+
+```python
+# hangman/view/console_view.py:25-31
+def prompt(self, message: str) -> str:
+    try:
+        return input(message)
+    except (KeyboardInterrupt, EOFError):
+        self.clear()
+        print("\nGame interrupted. Exiting safely.\n")
+        exit(0)
+```
+
+**`prompt_hidden()`** (lines 33–39) — the secret-word prompt for the moderator:
+
+```python
+# hangman/view/console_view.py:33-39
+def prompt_hidden(self, message: str) -> str:
+    try:
+        return getpass.getpass(prompt=message)
+    except (KeyboardInterrupt, EOFError):
+        self.clear()
+        print("\nGame interrupted. Exiting safely.\n")
+        exit(0)
+```
+
+**`pause()`** (lines 41–47) — the "Press Enter to continue" screen:
+
+```python
+# hangman/view/console_view.py:41-47
+def pause(self, message: str = "Press Enter to continue...") -> None:
+    try:
+        input(message)
+    except (KeyboardInterrupt, EOFError):
+        self.clear()
+        print("\nGame interrupted. Exiting safely.\n")
+        exit(0)
+```
+
+#### 3.1 Anatomy of the pattern
+
+Each method does four things when interrupted:
+
+1. **`self.clear()`** — "restore console state". The screen may be mid-render (half-drawn hangman, stale word state). Clearing it leaves the terminal in a sane, predictable state. This is the "restore console state" part of the study guide.
+2. **`print("\nGame interrupted. Exiting safely.\n")`** — a friendly farewell instead of a traceback. The user understands *why* the program ended.
+3. **`exit(0)`** — terminates the process with **exit code 0**. In Python, `exit(0)` raises `SystemExit` with code `0`. Exit code `0` is the universal signal to the OS/shell meaning *"I ended normally, no error"* — even though the user interrupted. An unhandled `KeyboardInterrupt` would exit with a non-zero code (crash semantics).
+4. **Nothing else** — no `return`, no further logic. The `SystemExit` raised by `exit(0)` propagates up through the controller and out of `run.py`, ending the program.
+
+#### 3.2 Why `prompt_hidden` needs it too
+
+`getpass.getpass()` temporarily puts the terminal into a **no-echo mode** (so the secret word isn't displayed). It can be interrupted with Ctrl+C just like `input()`, and hitting EOF is also possible. The same "graceful exit" guarantee applies (see Topic 6.3, §4b), and a clean exit path keeps the console in a sane state after the no-echo mode is torn down.
+
+---
+
+### 4. Why the handling lives in the View (the MVC perspective)
+
+This is the most important architectural insight of the topic. Look at where input happens in the whole project:
+
+- **Model** (`Game`, `Player` in `hangman/model/`): pure logic. It never calls `input()`, never touches the console. It has *nothing* to interrupt.
+- **Controller** (`GameController` in `hangman/controller/game_controller.py`): it never calls `input()` directly either. Every single user input goes through the view:
+
+```python
+# hangman/controller/game_controller.py — the controller delegates every input to the view
+response = self.view.prompt("Enable accent normalization (Y/N)? ")       # line 30
+raw_word = self.view.prompt_hidden("Please insert the word or phrase: ") # line 81
+n_raw = self.view.prompt("Please insert the number of players: ")        # line 107
+insert_type = int(self.view.prompt(f"Guess type: 1 for letter, ..."))    # line 169
+raw_letter = self.view.prompt("Please insert a letter: ")                # line 241
+```
+
+- **View** (`ConsoleView`): the *only* place in the codebase that calls `input()` or `getpass.getpass()`.
+
+So the rule is: **"the user can interrupt me" is an I/O problem, therefore it is solved in the I/O layer.** Because the controller has a dozen or so call sites for `self.view.prompt(...)` (setup, game loop, letter handler, word handler, new-round loop), putting the `try/except` in the three view methods means **one fix covers every possible interruption point** in the entire application. If you instead wrapped every controller call site, you'd need the same `try/except` in every one of those places — and you'd inevitably miss one.
+
+This is a direct payoff of the **Separation of Concerns** and **Dependency Injection** topics (Section 1 of the guide): the controller is typed against the `View` interface, so it doesn't even know it's talking to a console. The interruption policy is an implementation detail of `ConsoleView`.
+
+---
+
+### 5. How the behavior is tested
+
+You can't press Ctrl+C inside a test, so the tests **simulate** the interruption. From `tests/unit/test_console_view.py` (lines 118–137):
+
+```python
+# tests/unit/test_console_view.py:118-137
+@pytest.mark.parametrize("exception", [KeyboardInterrupt, EOFError])
+def test_prompt_handles_interrupt(view, monkeypatch, exception):
+    def raise_exception(_):
+        raise exception
+
+    monkeypatch.setattr(builtins, "input", raise_exception)
+
+    clear_called = False
+
+    def mock_clear():
+        nonlocal clear_called
+        clear_called = True
+
+    monkeypatch.setattr(view, "clear", mock_clear)
+
+    with pytest.raises(SystemExit) as e:
+        view.prompt("Enter:")
+
+    assert e.value.code == 0
+    assert clear_called
+```
+
+Four techniques worth studying:
+
+1. **Manufacturing the failure.** `monkeypatch.setattr(builtins, "input", raise_exception)` replaces the built-in `input()` with a function that raises the exception. `monkeypatch` restores the original after the test, so there's no leakage.
+2. **Parametrizing the exception class.** `@pytest.mark.parametrize("exception", [KeyboardInterrupt, EOFError])` runs the *same* test twice — once per exception. This guarantees both branches of `except (KeyboardInterrupt, EOFError)` are actually exercised, not just one.
+3. **Asserting the exception type.** `exit(0)` raises `SystemExit`, so `pytest.raises(SystemExit)` verifies the view exits *cleanly* rather than letting the raw `KeyboardInterrupt` escape.
+4. **Asserting more than the type.** The two extra assertions check the *whole* failure behavior:
+   - `e.value.code == 0` → the exit code is 0 (graceful, not a crash);
+   - `clear_called` → the cleanup side effect (screen clear) ran **before** the exit.
+
+The same test shape is repeated for the other two input methods: `test_prompt_hidden_handles_interrupt` (lines 148–167, patching `getpass.getpass` instead of `input`) and `test_pause_handles_interrupt` (lines 188–207).
+
+---
+
+### 6. The deliberate contrast: what is *not* caught
+
+A subtle but important design decision: the interrupt handling is **intentionally localized to the view's prompts**. The entrypoint `run.py` does *not* wrap anything:
+
+```python
+# run.py:6-13
+def run():
+        view = ConsoleView()
+        controller = GameController(view=view, constants_module=constants)
+        controller.start()
+
+if __name__ == "__main__":
+    run()
+```
+
+The principle (see Topic 6.4, §6d): a failure while constructing the view, while constructing the controller, or inside `start()` must **bubble out of `run()`** — the entrypoint must never silently swallow errors. The view's prompts are the *only* place that catches `KeyboardInterrupt`/`EOFError` on purpose.
+
+The rule of thumb this teaches: **catch at the boundary where the problem originates (the I/O boundary), and let everything else propagate.** Catching `KeyboardInterrupt` globally "just in case" would hide real bugs and make the program's behavior unpredictable.
+
+---
+
+### 7. Key takeaways
+
+1. **Two user-initiated exceptions** — `KeyboardInterrupt` (Ctrl+C) and `EOFError` (end of input) — can only occur while the program waits for input.
+2. **The pattern**: wrap the blocking call in `try`, and on either exception → `self.clear()` (restore console state) → friendly message → `exit(0)` (graceful, exit code 0, raises `SystemExit`).
+3. **Location is the design**: all three input methods in `ConsoleView` (`prompt`, `prompt_hidden`, `pause`) carry the pattern, and because the View is the *only* I/O layer in the MVC design, this single file covers every interruption point in the app.
+4. **Testing**: simulate the interrupt by monkeypatching `input`/`getpass` to raise, parametrize over both exception classes, and assert `SystemExit` with `code == 0` **plus** the cleanup side effect.
+5. **Scope discipline**: only the view catches these; the entrypoint deliberately lets all other errors bubble out.
+
+---
+
+### 8. Things to think about (honest observations)
+
+- The cleanup block (`clear` → `print` → `exit(0)`) is **duplicated three times** in `console_view.py`. A small private helper, e.g. `_interrupted(self)`, would remove the repetition (DRY).
+- `exit(0)` is a convenience function from the `site` module; `sys.exit(0)` is the more "official" equivalent. Both raise `SystemExit(0)`, so behavior is identical — the tests don't care which you use.
+- A purist might argue the view shouldn't terminate the whole program itself; it could raise a custom exception and let the entrypoint decide. For a beginner project, the current approach is pragmatic and simple — and the tests freeze that decision in place, exactly like `test_view_is_instantiable` freezes the duck-typing decision (topic 1.5).
+
+---
+
+### Quick self‑check (try these to lock it in)
+
+1. In `hangman/view/console_view.py`, find the three `except (KeyboardInterrupt, EOFError):` clauses (lines 28, 36, 44). In a scratch copy, delete one of them (e.g., in `pause`), run `python run.py`, reach the "Press Enter to continue..." screen, and press Ctrl+C — observe the raw traceback and the non-zero exit code. Restore the clause and compare.
+2. Run `pytest tests/unit/test_console_view.py -k interrupt -v` and confirm six tests run (three methods × two exceptions). Then read one of them and identify the four techniques from §5.
+3. In `hangman/controller/game_controller.py`, count the `self.view.prompt` / `self.view.prompt_hidden` call sites and confirm none of them has its own `try/except (KeyboardInterrupt, EOFError)` — the View is the single interruption boundary.
+4. Experiment: in a scratch copy, change `exit(0)` in `prompt` to `exit(1)` and run `pytest -k test_prompt_handles_interrupt` — watch `assert e.value.code == 0` fail. That single assertion is what pins the "graceful, not a crash" contract.
+
+**One‑line summary:** `KeyboardInterrupt` (Ctrl+C) and `EOFError` (end of input) can only strike while the program waits for input, so this project centralizes their handling in the three input methods of `ConsoleView` (console_view.py:25-47) — clear the screen, print a farewell, `exit(0)` — which, because the View is the only I/O layer, covers every interruption point in the app, is tested by monkeypatching `input`/`getpass` to raise (test_console_view.py:118-207), and is deliberately *not* repeated in the controller or the entrypoint, which let all other errors bubble out.
