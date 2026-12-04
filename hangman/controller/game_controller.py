@@ -1,5 +1,5 @@
 from hangman.model.game import Game
-from hangman.view.console_view import ConsoleView
+from hangman.view.view_interface import View
 from hangman.services.word_repository import WordRepository
 
 from pathlib import Path
@@ -13,7 +13,7 @@ class GameController:
     and the View. All I/O is performed via the View; the Game never handles input.
     """
 
-    def __init__(self, view: ConsoleView, constants_module):
+    def __init__(self, view: View, constants_module):
         self.view = view
         self.c = constants_module
         self.game = None
