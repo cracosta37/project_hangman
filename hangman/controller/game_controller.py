@@ -2,24 +2,22 @@ from hangman.model.game import Game
 from hangman.view.view_interface import View
 from hangman.services.word_repository import WordRepository
 
-from pathlib import Path
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-
 
 class GameController:
     """
     Controller that orchestrates the interaction between the pure Game model
     and the View. All I/O is performed via the View; the Game never handles input.
+
+    All dependencies (view, constants, word repository) are injected via the
+    constructor; the controller never constructs them itself.
     """
 
-    def __init__(self, view: View, constants_module):
+    def __init__(self, view: View, constants_module, word_repo: WordRepository):
         self.view = view
         self.c = constants_module
         self.game = None
         self.single_player = False
-
-        self.word_repo = WordRepository(BASE_DIR / "data" / "word_bank.json")
+        self.word_repo = word_repo
     
     # ==============================
     # CONFIGURATION

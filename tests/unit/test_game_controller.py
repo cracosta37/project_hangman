@@ -66,10 +66,13 @@ def word_repo_factory():
 def controller_factory(view_factory, game_factory, word_repo_factory):
     def _factory():
         view = view_factory()
-        controller = GameController(view=view, constants_module=Mock())
+        controller = GameController(
+            view=view,
+            constants_module=Mock(),
+            word_repo=word_repo_factory(),
+        )
 
         controller.game = game_factory()
-        controller.word_repo = word_repo_factory()
 
         return controller, view
     return _factory
