@@ -249,3 +249,55 @@ def test_show_health_prints_newline(view, mock_player, capsys):
 
     # Ensures spacing consistency
     assert captured.out.endswith("\n\n")
+
+
+# ============================================================
+# GET CHOICE
+# ============================================================
+
+def test_get_choice_returns_valid_choice(view, monkeypatch):
+    monkeypatch.setattr(builtins, "input", lambda msg: "2")
+
+    result = view.get_choice(["1", "2", "3"])
+
+    assert result == "2"
+
+
+def test_get_choice_prompt_lists_all_options(view, monkeypatch):
+    messages = []
+
+    def mock_input(msg):
+        messages.append(msg)
+        return "1"
+
+    monkeypatch.setattr(builtins, "input", mock_input)
+
+    view.get_choice(["1", "2", "3"])
+
+    assert "1" in messages[0]
+    assert "2" in messages[0]
+    assert "3" in messages[0]
+
+
+def test_get_choice_reasks_until_valid(view, monkeypatch, capsys):
+    responses = iter(["9", " ", "2"])
+    monkeypatch.setattr(builtins, "input", lambda msg: next(responses))
+
+    result = view.get_choice(["1", "2", "3"])
+
+    assert result == "2"
+    captured = capsys.readouterr()
+    assert "Invalid choice" in captured.out
+
+
+@pytest.mark.parametrize("exception", [KeyboardInterrupt, EOFError])
+def test_get_choice_handles_interrupt(view, monkeypatch, exception):
+    def raise_exception(_):
+        raise exception
+
+    monkeypatch.setattr(builtins, "input", raise_exception)
+
+    with pytest.raises(SystemExit) as e:
+        view.get_choice(["1", "2", "3"])
+
+    assert e.value.code == 0

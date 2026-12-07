@@ -31,6 +31,7 @@ def view_instance():
         ("show_word", (["a", "_", "c"],)),
         ("show_word", ([],)),  # edge case: empty list
         ("show_health", (object(),)),  # generic player object
+        ("get_choice", (["1", "2", "3"],)),
     ],
 )
 def test_all_methods_raise_not_implemented(view_instance, method_name, args):
@@ -58,6 +59,11 @@ def test_prompt_hidden_return_type_contract():
     assert View.prompt_hidden.__annotations__["return"] is str
 
 
+def test_get_choice_return_type_contract():
+    """get_choice() should declare a string return type."""
+    assert View.get_choice.__annotations__["return"] is str
+
+
 def test_display_return_type_contract():
     """display() should declare a None return type."""
     assert View.display.__annotations__["return"] is None
@@ -83,7 +89,7 @@ def test_pause_signature():
 
 @pytest.mark.parametrize(
     "method_name",
-    ["display", "prompt", "prompt_hidden", "show_word", "show_health"]
+    ["display", "prompt", "prompt_hidden", "show_word", "show_health", "get_choice"]
 )
 def test_methods_require_argument(view_instance, method_name):
     """Methods requiring arguments should raise TypeError when missing."""
@@ -184,6 +190,7 @@ def test_all_methods_exist():
         "clear",
         "show_word",
         "show_health",
+        "get_choice",
     }
 
     actual_methods = {

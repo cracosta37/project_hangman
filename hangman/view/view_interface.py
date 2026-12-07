@@ -27,3 +27,6 @@ class View:
 
     def show_health(self, player) -> None:
         raise NotImplementedError
+
+    def get_choice(self, options: List[str]) -> str:
+        raise NotImplementedError

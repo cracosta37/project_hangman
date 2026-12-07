@@ -52,3 +52,10 @@ class ConsoleView(View):
     def show_health(self, player) -> None:
         print(player.hangman_states[player.health])
         print()
+
+    def get_choice(self, options: List[str]) -> str:
+        while True:
+            choice = self.prompt(f"Select one of: {', '.join(options)}: ").strip()
+            if choice in options:
+                return choice
+            self.display(f"Invalid choice. Please enter one of: {', '.join(options)}.\n")
