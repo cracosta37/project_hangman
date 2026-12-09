@@ -167,3 +167,35 @@ def test_is_alive_after_transition(low_health_player):
     low_health_player.lose_health()
 
     assert low_health_player.is_alive() is False
+
+
+# ======================================================
+# HANGMAN STATE QUERY (CURRENT_HANGMAN_STATE)
+# ======================================================
+
+@pytest.mark.parametrize(
+    "health, expected",
+    [
+        (3, "full"),  # Valid case with full health
+        (1, "low"),   # Valid case with partial health
+        (0, "dead"),  # Valid case with zero health
+    ]
+)
+def test_current_hangman_state_returns_figure_for_health(make_player, health, expected):
+    # Index 0 = dead (full figure), highest index = full health (empty gallows)
+    player = make_player(max_health=3, hangman_states=["dead", "low", "mid", "full"])
+    player.health = health
+
+    assert player.current_hangman_state() == expected
+
+
+def test_current_hangman_state_tracks_health_changes(make_player):
+    player = make_player(max_health=2, hangman_states=["dead", "hurt", "full"])
+
+    assert player.current_hangman_state() == "full"
+
+    player.lose_health()
+    assert player.current_hangman_state() == "hurt"
+
+    player.lose_health()
+    assert player.current_hangman_state() == "dead"

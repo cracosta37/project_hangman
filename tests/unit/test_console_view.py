@@ -22,17 +22,6 @@ def view_no_clear():
     return ConsoleView(use_clear=False)
 
 
-@pytest.fixture
-def mock_player():
-    """Factory-like semantic fixture for a mock player."""
-    class Player:
-        def __init__(self):
-            self.health = 1
-            self.hangman_states = ["state0", "state1", "state2"]
-
-    return Player()
-
-
 # ============================================================
 # CLEAR METHOD
 # ============================================================
@@ -234,16 +223,16 @@ def test_show_word_empty_list(view, capsys):
 # HEALTH DISPLAY
 # ============================================================
 
-def test_show_health_displays_correct_state(view, mock_player, capsys):
-    view.show_health(mock_player)
+def test_show_health_displays_figure(view, capsys):
+    view.show_health("state1")
 
     captured = capsys.readouterr()
 
     assert "state1" in captured.out
 
 
-def test_show_health_prints_newline(view, mock_player, capsys):
-    view.show_health(mock_player)
+def test_show_health_prints_newline(view, capsys):
+    view.show_health("state1")
 
     captured = capsys.readouterr()
 

@@ -20,3 +20,7 @@ class Player:
 
     def is_alive(self) -> bool:
         return self.health > 0
+
+    def current_hangman_state(self) -> str:
+        """Return the hangman figure for the player's current health."""
+        return self.hangman_states[self.health]

@@ -30,7 +30,7 @@ def view_instance():
         ("clear", ()),
         ("show_word", (["a", "_", "c"],)),
         ("show_word", ([],)),  # edge case: empty list
-        ("show_health", (object(),)),  # generic player object
+        ("show_health", ("figure",)),  # pre-formatted hangman figure
         ("get_choice", (["1", "2", "3"],)),
     ],
 )

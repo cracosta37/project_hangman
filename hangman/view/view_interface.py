@@ -25,7 +25,7 @@ class View:
     def show_word(self, word_state: List[str]) -> None:
         raise NotImplementedError
 
-    def show_health(self, player) -> None:
+    def show_health(self, hangman_figure: str) -> None:
         raise NotImplementedError
 
     def get_choice(self, options: List[str]) -> str:

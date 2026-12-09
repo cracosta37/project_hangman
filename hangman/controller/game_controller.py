@@ -157,7 +157,7 @@ class GameController:
 
             self.view.clear()
             self.view.display(f"Player: {player.name}.\n")
-            self.view.show_health(player)
+            self.view.show_health(player.current_hangman_state())
             self.view.show_word(self.game.get_visible_word())
 
             # Guess type selection
@@ -211,7 +211,7 @@ class GameController:
         self.view.clear()
         if winner_player is not None:
             self.view.display(f"Congratulations, {winner_player.name}! You won!\n")
-            self.view.show_health(winner_player)
+            self.view.show_health(winner_player.current_hangman_state())
             self.view.show_word(self.game.get_visible_word())
 
         elif self.game.get_remaining_spaces() == 0:
@@ -265,7 +265,7 @@ class GameController:
         if not result.get("correct"):
             label = self.game.word_label()
             self.view.display(f"Sorry, the letter '{letter_out}' is not in the {label}.\n")
-            self.view.show_health(player)
+            self.view.show_health(player.current_hangman_state())
             self.view.show_word(self.game.get_visible_word())
 
             if result.get("eliminated"):
@@ -284,7 +284,7 @@ class GameController:
             f"Well done! The letter '{letter_out}' appears {times} time"
             f"{'s' if times > 1 else ''} in the {label}.\n"
         )
-        self.view.show_health(player)
+        self.view.show_health(player.current_hangman_state())
         self.view.show_word(self.game.get_visible_word())
        
         return result
@@ -328,7 +328,7 @@ class GameController:
         if not result.get("correct"):
             label = self.game.word_label()
             self.view.display(f"Sorry, '{guess_out}' is not the correct {label}.\n")
-            self.view.show_health(player)
+            self.view.show_health(player.current_hangman_state())
             self.view.show_word(self.game.get_visible_word())
 
             if result.get("eliminated"):
@@ -344,7 +344,7 @@ class GameController:
         self.view.clear()
         label = self.game.word_label()
         self.view.display(f"Well done! The {label} '{guess_out}' is the correct {label}.\n")
-        self.view.show_health(player)
+        self.view.show_health(player.current_hangman_state())
         self.view.show_word(self.game.get_visible_word())
 
         self.view.pause()

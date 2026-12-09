@@ -49,8 +49,8 @@ class ConsoleView(View):
     def show_word(self, word_state: List[str]) -> None:
         print(f"    {' '.join(word_state)}\n")
 
-    def show_health(self, player) -> None:
-        print(player.hangman_states[player.health])
+    def show_health(self, hangman_figure: str) -> None:
+        print(hangman_figure)
         print()
 
     def get_choice(self, options: List[str]) -> str:
