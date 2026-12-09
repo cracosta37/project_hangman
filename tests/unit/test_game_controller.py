@@ -37,9 +37,8 @@ def game_factory():
         game.reset_for_new_round.return_value = {"ok": True}
 
         game.is_game_over.return_value = True
-        game.remaining_players = 1
-        game.n_players = 1
-        game.remaining_spaces = 1
+        game.get_n_players.return_value = 1
+        game.get_remaining_spaces.return_value = 1
 
         player = Mock()
         player.name = "Alice"
@@ -401,8 +400,7 @@ def test_run_game_loop_all_players_eliminated(controller_factory):
     controller, view = controller_factory()
 
     controller.single_player = False
-    controller.game.is_game_over.return_value = False
-    controller.game.remaining_players = 0
+    controller.game.is_game_over.return_value = True
 
     controller.run_game_loop()
 
@@ -414,8 +412,7 @@ def test_run_game_loop_single_player_game_over(controller_factory):
     controller, view = controller_factory()
 
     controller.single_player = True
-    controller.game.is_game_over.return_value = False
-    controller.game.remaining_players = 0
+    controller.game.is_game_over.return_value = True
 
     controller.run_game_loop()
 
@@ -439,7 +436,6 @@ def test_run_game_loop_handles_winner(controller_factory):
     controller, view = controller_factory()
 
     controller.game.is_game_over.side_effect = [False, True]
-    controller.game.remaining_players = 1
 
     controller.handle_letter_guess = Mock(return_value={
         "game_won": True,

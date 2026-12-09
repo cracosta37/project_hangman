@@ -146,8 +146,8 @@ class GameController:
         i = 0
         winner_player = None
 
-        while not self.game.is_game_over() and self.game.remaining_players > 0:
-            player_index = i % self.game.n_players
+        while not self.game.is_game_over():
+            player_index = i % self.game.get_n_players()
             player = self.game.get_player(player_index)
 
             # Skip eliminated players (non-recoverable)
@@ -214,7 +214,7 @@ class GameController:
             self.view.show_health(winner_player)
             self.view.show_word(self.game.get_visible_word())
 
-        elif self.game.remaining_spaces == 0:
+        elif self.game.get_remaining_spaces() == 0:
             # Rare fallback
             label = self.game.word_label()
             self.view.display(f"Game finished. The {label} was:\n")

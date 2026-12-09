@@ -263,3 +263,9 @@ class Game:
 
     def get_remaining_letters(self) -> set:
         return set(self.remaining_letters)
+
+    def get_n_players(self) -> int:
+        return self.n_players
+
+    def get_remaining_spaces(self) -> int:
+        return self.remaining_spaces
