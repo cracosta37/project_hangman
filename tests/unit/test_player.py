@@ -116,6 +116,34 @@ def test_lose_health_is_idempotent_at_zero(make_player):
 
 
 # ======================================================
+# HEALTH RESTORE LOGIC (RESTORE_HEALTH)
+# ======================================================
+
+
+def test_restore_health_restores_to_max(player):
+    player.lose_health()
+    player.lose_health()
+
+    player.restore_health()
+
+    assert player.health == player.max_health
+
+
+def test_restore_health_is_idempotent_at_full(player):
+    player.restore_health()
+    player.restore_health()
+
+    assert player.health == player.max_health
+
+
+def test_restore_health_revives_dead_player(dead_player):
+    dead_player.restore_health()
+
+    assert dead_player.health == dead_player.max_health
+    assert dead_player.is_alive() is True
+
+
+# ======================================================
 # LIFE STATE LOGIC (IS_ALIVE)
 # ======================================================
 

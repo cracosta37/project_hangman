@@ -90,7 +90,7 @@ class Game:
 
         # Reset each player's health
         for p in self.players:
-            p.health = p.max_health
+            p.restore_health()
 
         # Reset counters dependent on players
         self.remaining_players = self.n_players

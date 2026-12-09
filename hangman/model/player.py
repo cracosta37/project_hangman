@@ -15,5 +15,8 @@ class Player:
         self.health = max(0, self.health - 1)
         return previous > 0 and self.health == 0
 
+    def restore_health(self) -> None:
+        self.health = self.max_health
+
     def is_alive(self) -> bool:
         return self.health > 0
