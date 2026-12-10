@@ -2,6 +2,7 @@ import pytest
 from unittest.mock import patch, Mock
 
 from hangman.controller.game_controller import GameController
+from hangman.view.view_interface import View
 
 
 # ==========================================================
@@ -11,7 +12,7 @@ from hangman.controller.game_controller import GameController
 @pytest.fixture
 def view_factory():
     def _factory():
-        view = Mock()
+        view = Mock(spec_set=View)
 
         view.prompt.return_value = ""
         view.prompt_hidden.return_value = ""
