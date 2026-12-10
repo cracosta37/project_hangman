@@ -15,11 +15,11 @@ class GameController:
     """
 
     def __init__(self, view: View, constants_module, word_repo: WordRepository) -> None:
-        self.view = view
-        self.c = constants_module
-        self.game = None
-        self.single_player = False
-        self.word_repo = word_repo
+        self.view: View = view
+        self.c: Any = constants_module
+        self.game: Game | None = None
+        self.single_player: bool = False
+        self.word_repo: WordRepository = word_repo
     
     # ==============================
     # CONFIGURATION

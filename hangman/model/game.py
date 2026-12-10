@@ -9,8 +9,8 @@ class Game:
     """Pure game model: contains all rules and state but performs no I/O."""
 
     def __init__(self, constants_module, normalize_input: bool = True) -> None:
-        self.c = constants_module
-        self.normalize_input = normalize_input
+        self.c: Any = constants_module
+        self.normalize_input: bool = normalize_input
 
         self.players: list[Player] = []
         self.word: str = ""

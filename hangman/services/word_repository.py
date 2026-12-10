@@ -17,10 +17,10 @@ class WordRepository:
     """
 
     # Allowed difficulty keys expected by the controller
-    EXPECTED_DIFFICULTIES = {"EASY", "MEDIUM", "HARD"}
+    EXPECTED_DIFFICULTIES: set[str] = {"EASY", "MEDIUM", "HARD"}
 
     def __init__(self, file_path: str | Path) -> None:
-        self.file_path = Path(file_path).resolve()
+        self.file_path: Path = Path(file_path).resolve()
         # Normalized words by difficulty
         self.normalized_words_by_diff: dict[str, set[str]] = {diff: set() for diff in self.EXPECTED_DIFFICULTIES}
         # used_words stores normalized forms (canonical) for dedup & no-repeat

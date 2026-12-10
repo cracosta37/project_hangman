@@ -8,7 +8,7 @@ class ConsoleView(View):
     """Handles all console-based input and output operations."""
 
     def __init__(self, use_clear: bool = True) -> None:
-        self.use_clear = use_clear
+        self.use_clear: bool = use_clear
 
     def clear(self) -> None:
         if self.use_clear:
