@@ -4,7 +4,6 @@ import json
 import random
 import unicodedata
 from pathlib import Path
-from typing import Dict, List, Set, Union
 
 
 class WordRepository:
@@ -20,12 +19,12 @@ class WordRepository:
     # Allowed difficulty keys expected by the controller
     EXPECTED_DIFFICULTIES = {"EASY", "MEDIUM", "HARD"}
 
-    def __init__(self, file_path: Union[str, Path]):
+    def __init__(self, file_path: str | Path) -> None:
         self.file_path = Path(file_path).resolve()
         # Normalized words by difficulty
-        self.normalized_words_by_diff: Dict[str, Set[str]] = {diff: set() for diff in self.EXPECTED_DIFFICULTIES}
+        self.normalized_words_by_diff: dict[str, set[str]] = {diff: set() for diff in self.EXPECTED_DIFFICULTIES}
         # used_words stores normalized forms (canonical) for dedup & no-repeat
-        self.used_words: Set[str] = set()
+        self.used_words: set[str] = set()
 
         self._load()
 

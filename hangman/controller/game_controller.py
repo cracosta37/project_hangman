@@ -1,3 +1,5 @@
+from typing import Any
+
 from hangman.model.game import Game
 from hangman.view.view_interface import View
 from hangman.services.word_repository import WordRepository
@@ -12,7 +14,7 @@ class GameController:
     constructor; the controller never constructs them itself.
     """
 
-    def __init__(self, view: View, constants_module, word_repo: WordRepository):
+    def __init__(self, view: View, constants_module, word_repo: WordRepository) -> None:
         self.view = view
         self.c = constants_module
         self.game = None
@@ -64,7 +66,7 @@ class GameController:
     # SETUP
     # ==============================
 
-    def setup_game(self):
+    def setup_game(self) -> None:
         self.view.clear()
         self.view.show_title()     
         normalize = self.choose_normalization()
@@ -141,7 +143,7 @@ class GameController:
     # GAME LOOP
     # ======================================================================
 
-    def run_game_loop(self):
+    def run_game_loop(self) -> None:
         self.view.clear()
         i = 0
         winner_player = None
@@ -233,7 +235,7 @@ class GameController:
     # LETTER HANDLER
     # ======================================================================
 
-    def handle_letter_guess(self, player_index: int):
+    def handle_letter_guess(self, player_index: int) -> dict[str, Any]:
         # Input + validation loop (Model handles all validation)
         while True:
             raw_letter = self.view.prompt("Please insert a letter: ")
@@ -293,7 +295,7 @@ class GameController:
     # FULL-WORD HANDLER
     # ======================================================================
 
-    def handle_word_guess(self, player_index: int):
+    def handle_word_guess(self, player_index: int) -> dict[str, Any]:
         # Input + validation loop
         while True:
             label = self.game.word_label()
@@ -356,7 +358,7 @@ class GameController:
     # APPLICATION LIFECYCLE
     # ======================================================================
 
-    def start(self):
+    def start(self) -> None:
         # Full setup including player names
         self.setup_game()
 

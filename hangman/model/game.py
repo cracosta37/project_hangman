@@ -1,6 +1,6 @@
 import string
 import unicodedata
-from typing import List, Dict, Any, Optional
+from typing import Any
 
 from .player import Player
 
@@ -8,13 +8,13 @@ from .player import Player
 class Game:
     """Pure game model: contains all rules and state but performs no I/O."""
 
-    def __init__(self, constants_module, normalize_input: bool = True):
+    def __init__(self, constants_module, normalize_input: bool = True) -> None:
         self.c = constants_module
         self.normalize_input = normalize_input
 
-        self.players: List[Player] = []
+        self.players: list[Player] = []
         self.word: str = ""
-        self.unknown_word: List[str] = []
+        self.unknown_word: list[str] = []
         self.remaining_letters: set[str] = set()
         self.remaining_players: int = 0
         self.n_players: int = 0
@@ -43,7 +43,7 @@ class Game:
     # Word setup
     # ---------------------------
 
-    def set_word(self, raw_word: str) -> Dict[str, Any]:
+    def set_word(self, raw_word: str) -> dict[str, Any]:
         if raw_word is None:
             return {"ok": False, "error": "No word provided."}
 
@@ -69,7 +69,7 @@ class Game:
     # Round reset
     # ---------------------------
 
-    def reset_for_new_round(self, new_word: str) -> dict:
+    def reset_for_new_round(self, new_word: str) -> dict[str, Any]:
         """
         Reset all game state except the existing players.
         Players keep their names; their health is restored.
@@ -101,7 +101,7 @@ class Game:
     # Players
     # ---------------------------
 
-    def create_players(self, names: List[str]) -> Dict[str, Any]:
+    def create_players(self, names: list[str]) -> dict[str, Any]:
         if not isinstance(names, list) or len(names) == 0:
             return {"ok": False, "error": "Players list must be non-empty."}
 
@@ -124,7 +124,7 @@ class Game:
     # Letter guess (with repeat state)
     # ---------------------------
 
-    def guess_letter(self, player_index: int, raw_letter: str) -> Dict[str, Any]:
+    def guess_letter(self, player_index: int, raw_letter: str) -> dict[str, Any]:
         if player_index < 0 or player_index >= len(self.players):
             return {"ok": False, "repeat": False, "error": "Invalid player index."}
 
@@ -197,7 +197,7 @@ class Game:
     # Full-word guess
     # ---------------------------
 
-    def guess_word(self, player_index: int, raw_guess: str) -> Dict[str, Any]:
+    def guess_word(self, player_index: int, raw_guess: str) -> dict[str, Any]:
         if player_index < 0 or player_index >= len(self.players):
             return {"ok": False, "repeat": False, "error": "Invalid player index."}
 
@@ -253,15 +253,15 @@ class Game:
     def is_game_over(self) -> bool:
         return self.remaining_players <= 0 or self.remaining_spaces == 0
 
-    def get_visible_word(self) -> List[str]:
+    def get_visible_word(self) -> list[str]:
         return list(self.unknown_word)
 
-    def get_player(self, index: int) -> Optional[Player]:
+    def get_player(self, index: int) -> Player | None:
         if 0 <= index < len(self.players):
             return self.players[index]
         return None
 
-    def get_remaining_letters(self) -> set:
+    def get_remaining_letters(self) -> set[str]:
         return set(self.remaining_letters)
 
     def get_n_players(self) -> int:

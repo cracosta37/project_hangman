@@ -1,6 +1,5 @@
 import os
 import getpass
-from typing import List
 
 from .view_interface import View
 
@@ -8,7 +7,7 @@ from .view_interface import View
 class ConsoleView(View):
     """Handles all console-based input and output operations."""
 
-    def __init__(self, use_clear: bool = True):
+    def __init__(self, use_clear: bool = True) -> None:
         self.use_clear = use_clear
 
     def clear(self) -> None:
@@ -46,14 +45,14 @@ class ConsoleView(View):
             print("\nGame interrupted. Exiting safely.\n")
             exit(0)
 
-    def show_word(self, word_state: List[str]) -> None:
+    def show_word(self, word_state: list[str]) -> None:
         print(f"    {' '.join(word_state)}\n")
 
     def show_health(self, hangman_figure: str) -> None:
         print(hangman_figure)
         print()
 
-    def get_choice(self, options: List[str]) -> str:
+    def get_choice(self, options: list[str]) -> str:
         while True:
             choice = self.prompt(f"Select one of: {', '.join(options)}: ").strip()
             if choice in options:

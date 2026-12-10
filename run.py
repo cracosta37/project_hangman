@@ -8,7 +8,7 @@ from hangman import constants
 BASE_DIR = Path(__file__).resolve().parent
 
 
-def run():
+def run() -> None:
         view = ConsoleView()
         word_repo = WordRepository(BASE_DIR / "hangman" / "data" / "word_bank.json")
         controller = GameController(view=view, constants_module=constants, word_repo=word_repo)

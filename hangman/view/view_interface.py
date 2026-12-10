@@ -1,6 +1,3 @@
-from typing import List
-
-
 class View:
     """Abstract interface for user interaction."""
 
@@ -22,11 +19,11 @@ class View:
     def clear(self) -> None:
         raise NotImplementedError
 
-    def show_word(self, word_state: List[str]) -> None:
+    def show_word(self, word_state: list[str]) -> None:
         raise NotImplementedError
 
     def show_health(self, hangman_figure: str) -> None:
         raise NotImplementedError
 
-    def get_choice(self, options: List[str]) -> str:
+    def get_choice(self, options: list[str]) -> str:
         raise NotImplementedError
