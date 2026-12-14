@@ -116,7 +116,7 @@ class GameController:
 
             self.single_player = (n == 1)
 
-            names = []
+            names: list[str] = []
             for i in range(1, n + 1):
                 while True:
                     if self.single_player:
@@ -144,6 +144,7 @@ class GameController:
     # ======================================================================
 
     def run_game_loop(self) -> None:
+        assert self.game is not None
         self.view.clear()
         i = 0
         winner_player = None
@@ -151,6 +152,7 @@ class GameController:
         while not self.game.is_game_over():
             player_index = i % self.game.get_n_players()
             player = self.game.get_player(player_index)
+            assert player is not None
 
             # Skip eliminated players (non-recoverable)
             if not player.is_alive():
@@ -236,6 +238,7 @@ class GameController:
     # ======================================================================
 
     def handle_letter_guess(self, player_index: int) -> dict[str, Any]:
+        assert self.game is not None
         # Input + validation loop (Model handles all validation)
         while True:
             raw_letter = self.view.prompt("Please insert a letter: ")
@@ -260,6 +263,7 @@ class GameController:
 
         # Retrieve player **once**
         player = self.game.get_player(player_index)
+        assert player is not None
 
         self.view.clear()
 
@@ -296,6 +300,7 @@ class GameController:
     # ======================================================================
 
     def handle_word_guess(self, player_index: int) -> dict[str, Any]:
+        assert self.game is not None
         # Input + validation loop
         while True:
             label = self.game.word_label()
@@ -323,6 +328,7 @@ class GameController:
 
         # Retrieve the player exactly once
         player = self.game.get_player(player_index)
+        assert player is not None
 
         self.view.clear()
 
@@ -361,6 +367,7 @@ class GameController:
     def start(self) -> None:
         # Full setup including player names
         self.setup_game()
+        assert self.game is not None
 
         while True:
             self.run_game_loop()
