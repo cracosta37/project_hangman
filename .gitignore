@@ -1,3 +1,11 @@
 # Virtual environments
 .venv-windows/
 .venv-linux/
+
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+
+# Type checker / test caches
+.mypy_cache/
+.pytest_cache/
