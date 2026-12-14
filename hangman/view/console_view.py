@@ -17,6 +17,11 @@ class ConsoleView(View):
     def display(self, message: str) -> None:
         print(message)
 
+    def _interrupted(self) -> None:
+        self.clear()
+        print("\nGame interrupted. Exiting safely.\n")
+        exit(0)
+
     def show_title(self) -> None:
         self.clear()
         self.display("    *** HANGMAN ***\n\n")
@@ -25,25 +30,19 @@ class ConsoleView(View):
         try:
             return input(message)
         except (KeyboardInterrupt, EOFError):
-            self.clear()
-            print("\nGame interrupted. Exiting safely.\n")
-            exit(0)
+            self._interrupted()
 
     def prompt_hidden(self, message: str) -> str:
         try:
             return getpass.getpass(prompt=message)
         except (KeyboardInterrupt, EOFError):
-            self.clear()
-            print("\nGame interrupted. Exiting safely.\n")
-            exit(0)
+            self._interrupted()
 
     def pause(self, message: str = "Press Enter to continue...") -> None:
         try:
             input(message)
         except (KeyboardInterrupt, EOFError):
-            self.clear()
-            print("\nGame interrupted. Exiting safely.\n")
-            exit(0)
+            self._interrupted()
 
     def show_word(self, word_state: list[str]) -> None:
         print(f"    {' '.join(word_state)}\n")
