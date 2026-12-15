@@ -5,10 +5,6 @@ playable game, the project is a **living reference for clean object-oriented
 design**: Model-View-Controller architecture, classic design patterns, strict
 separation of concerns, and a fully testable codebase.
 
-> **This README is the root specification of the project.** It defines the
-> mission, the tech stack, and the roadmap. Any change to the mission, stack,
-> or roadmap starts here.
-
 ---
 
 ## Table of Contents
@@ -37,10 +33,6 @@ two purposes at once:
    in [`docs/masterclass`](https://github.com/CarlosRDeveloper/project_hangman/tree/masterclass_1/docs/masterclass)
    on the `masterclass_1` branch: MVC, dependency injection, the Repository
    pattern, encapsulation, and a serious pytest-based test suite.
-
-The project is also the practice ground for **Spec-Driven Development (SDD)**:
-every meaningful change is specified before it is implemented, and the
-specifications are versioned alongside the code.
 
 ## Features
 
