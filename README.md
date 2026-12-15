@@ -5,34 +5,21 @@ playable game, the project is a **living reference for clean object-oriented
 design**: Model-View-Controller architecture, classic design patterns, strict
 separation of concerns, and a fully testable codebase.
 
+The project's mission, tech stack, and roadmap are specified in the
+[`specs/`](specs/) directory: [`mission.md`](specs/mission.md),
+[`tech-stack.md`](specs/tech-stack.md), and [`roadmap.md`](specs/roadmap.md).
+
 ---
 
 ## Table of Contents
 
-- [Mission](#mission)
 - [Features](#features)
 - [Architecture](#architecture)
-- [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
-- [Roadmap](#roadmap)
 - [Documentation](#documentation)
 
 ---
-
-## Mission
-
-Build a polished, fully testable console Hangman game in Python that serves
-two purposes at once:
-
-1. **A game** — a complete, enjoyable Hangman experience: multiple players,
-   manual or automatic word selection, difficulty levels, and clean,
-   interrupt-safe console interaction.
-2. **A reference implementation** — a codebase that demonstrates, in working
-   code, the object-oriented principles and engineering practices documented
-   in [`docs/masterclass`](https://github.com/CarlosRDeveloper/project_hangman/tree/masterclass_1/docs/masterclass)
-   on the `masterclass_1` branch: MVC, dependency injection, the Repository
-   pattern, encapsulation, and a serious pytest-based test suite.
 
 ## Features
 
@@ -135,17 +122,6 @@ interaction flows through a small, mockable View contract.
 8. **Full type hints** — modern generics (`list[str]`, `dict[str, Any]`,
    `set[str]`) throughout, verified with `mypy`.
 
-## Tech Stack
-
-| Layer | Choice | Notes |
-|---|---|---|
-| Language | **Python 3.10+** | Developed and tested on Python 3.13. (PEP 604 `X | Y` annotations are used without `from __future__ import annotations` in `hangman/model/game.py`.) |
-| Runtime dependencies | **None** | Standard library only: `json`, `random`, `string`, `unicodedata`, `pathlib`, `getpass`, `os`. |
-| Data | **JSON word banks** | `hangman/data/word_bank.json` (default) and `word_bank_long.json` (extended). |
-| Testing | **pytest** + `unittest.mock` | 162 tests: unit (per component) + integration (entrypoint via `runpy`). |
-| Static analysis | **mypy** | Type-narrowing asserts in the controller; clean run is a quality gate. |
-| Packaging | *none yet* | See [Roadmap](#roadmap). |
-
 ## Project Structure
 
 ```
@@ -178,6 +154,10 @@ project_hangman/
 │   │   └── test_word_repository.py
 │   └── integration/
 │       └── test_run.py
+├── specs/
+│   ├── mission.md
+│   ├── tech-stack.md
+│   └── roadmap.md
 └── docs/                           # masterclass_1 branch only (see Documentation)
     └── masterclass/                # Educational reference
 ```
@@ -224,43 +204,6 @@ pytest tests/integration        # integration tests only
 ```bash
 mypy hangman
 ```
-
-## Roadmap
-
-The roadmap is part of the root specification: items are added or removed
-through the project's Spec-Driven Development process, and each completed item
-is checked off in the same commit that closes its spec.
-
-### Shipped (v1.0 — current state)
-
-- [x] Core MVC architecture with a strict I/O boundary
-- [x] Multi-player turn-based rounds with elimination
-- [x] Letter and full-word guessing
-- [x] Manual word entry (hidden input) and automatic selection by difficulty
-- [x] Optional unicode accent normalization
-- [x] Session-level no-repeat with reset between rounds
-- [x] Multiple rounds with the same players
-- [x] Clean `Ctrl+C` / EOF interrupt handling
-- [x] Full type hints, mypy-clean
-- [x] Constructor injection of all controller dependencies (view, constants, word repository)
-- [x] Controller typed against the `View` interface; view receives pre-formatted figures
-- [x] Unit + integration test suite (162 tests)
-
-### Next (v1.1)
-
-- [ ] **CI pipeline** — GitHub Actions running `pytest` and `mypy` on push/PR
-- [ ] **Packaging** — `pyproject.toml` with a `hangman` console entry point
-- [ ] **Selectable word bank** — wire up `word_bank_long.json` (CLI flag or config)
-- [ ] **Configuration externalization** — move the word-bank path and `MAX_HEALTH` into a config file
-- [ ] **License** — add a `LICENSE` file
-
-### Later (v2.x)
-
-- [ ] **Alternative views** — GUI (Tkinter/Pygame) or web view; the architecture already supports it
-- [ ] **Score persistence** — session statistics and history across runs
-- [ ] **Richer word banks** — more entries, per-difficulty tuning, categories
-- [ ] **Internationalization** — first-class support for accented alphabets (the non-normalized mode already accepts `Ñ Á É Í Ó Ú Ü Ç`)
-- [ ] **Game variants** — timed rounds, scoring rules, team play
 
 ## Documentation
 

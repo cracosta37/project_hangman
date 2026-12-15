@@ -1,0 +1,37 @@
+# Roadmap
+
+This document is the normative plan for the evolution of the project. Items
+SHALL be added, removed, or moved between phases only by a change to this
+document.
+
+## 1. Shipped (v1.0 — current state)
+
+- [x] Core MVC architecture with a strict I/O boundary
+- [x] Multi-player turn-based rounds with elimination
+- [x] Letter and full-word guessing
+- [x] Manual word entry (hidden input) and automatic selection by difficulty
+- [x] Optional unicode accent normalization
+- [x] Session-level no-repeat with reset between rounds
+- [x] Multiple rounds with the same players
+- [x] Clean `Ctrl+C` / EOF interrupt handling
+- [x] Full type hints, mypy-clean
+- [x] Constructor injection of all controller dependencies (view, constants, word repository)
+- [x] Controller typed against the `View` interface; view receives pre-formatted figures
+- [x] Unit + integration test suite (162 tests)
+
+## 2. Next (v1.1)
+
+- [ ] **CI pipeline** — GitHub Actions running `pytest`, `mypy`, and `ruff` on push/PR
+- [ ] **Packaging** — `pyproject.toml` with a `hangman` console entry point
+- [ ] **Linting & formatting** — `ruff` configured and enforced
+- [ ] **Selectable word bank** — wire up `word_bank_long.json` (CLI flag or config)
+- [ ] **Configuration externalization** — move the word-bank path and `MAX_HEALTH` into a config file
+- [ ] **License** — add a `LICENSE` file
+
+## 3. Later (v2.x)
+
+- [ ] **Alternative views** — a GUI or web view implementing the `View` contract; the technology SHALL be chosen by a future specification
+- [ ] **Score persistence** — session statistics and history across runs
+- [ ] **Richer word banks** — more entries, per-difficulty tuning, categories
+- [ ] **Internationalization** — first-class support for accented alphabets (the non-normalized mode already accepts `Ñ Á É Í Ó Ú Ü Ç`)
+- [ ] **Game variants** — timed rounds, scoring rules, team play
