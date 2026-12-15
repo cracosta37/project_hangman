@@ -34,8 +34,9 @@ two purposes at once:
    interrupt-safe console interaction.
 2. **A reference implementation** — a codebase that demonstrates, in working
    code, the object-oriented principles and engineering practices documented
-   in [`docs/masterclass`](#documentation): MVC, dependency injection, the
-   Repository pattern, encapsulation, and a serious pytest-based test suite.
+   in [`docs/masterclass`](https://github.com/CarlosRDeveloper/project_hangman/tree/masterclass_1/docs/masterclass)
+   on the `masterclass_1` branch: MVC, dependency injection, the Repository
+   pattern, encapsulation, and a serious pytest-based test suite.
 
 The project is also the practice ground for **Spec-Driven Development (SDD)**:
 every meaningful change is specified before it is implemented, and the
