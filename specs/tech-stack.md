@@ -42,5 +42,4 @@ prior change to this document.
   defined in `hangman/view/view_interface.py`.
 - The project SHALL NOT commit to a specific alternative view technology
   (GUI or web). Any future view SHALL be admissible provided it implements
-  the `View` contract; the choice of technology SHALL be made by a future
-  specification.
+  the `View` contract.

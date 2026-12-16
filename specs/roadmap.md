@@ -30,7 +30,7 @@ document.
 
 ## 3. Later (v2.x)
 
-- [ ] **Alternative views** — a GUI or web view implementing the `View` contract; the technology SHALL be chosen by a future specification
+- [ ] **Alternative views** — a GUI or web view implementing the `View` contract
 - [ ] **Score persistence** — session statistics and history across runs
 - [ ] **Richer word banks** — more entries, per-difficulty tuning, categories
 - [ ] **Internationalization** — first-class support for accented alphabets (the non-normalized mode already accepts `Ñ Á É Í Ó Ú Ü Ç`)
