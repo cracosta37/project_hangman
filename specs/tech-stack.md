@@ -11,7 +11,7 @@ prior change to this document.
   `from __future__ import annotations` in `hangman/model/game.py`.
 - The project SHALL have **no runtime dependencies** outside the Python
   standard library. Standard-library modules currently in use: `json`,
-  `random`, `string`, `unicodedata`, `pathlib`, `getpass`, `os`.
+  `random`, `string`, `unicodedata`, `pathlib`, `getpass`, `os`, `typing`.
 
 ## 2. Data
 
