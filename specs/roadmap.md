@@ -21,9 +21,9 @@ document.
 
 ## 2. Next (v1.1)
 
+- [ ] **Packaging** — `pyproject.toml` with a `hangman` console entry point; migrate `pytest.ini` → `[tool.pytest.ini_options]`
+- [ ] **Linting & formatting** — `ruff` configured (in `pyproject.toml`) and enforced
 - [ ] **CI pipeline** — GitHub Actions running `pytest`, `mypy`, and `ruff` on push/PR
-- [ ] **Packaging** — `pyproject.toml` with a `hangman` console entry point
-- [ ] **Linting & formatting** — `ruff` configured and enforced
 - [ ] **Selectable word bank** — wire up `word_bank_long.json` (CLI flag or config)
 - [ ] **Configuration externalization** — move the word-bank path and `MAX_HEALTH` into a config file
 - [ ] **License** — add a `LICENSE` file
