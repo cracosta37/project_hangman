@@ -209,17 +209,17 @@ mypy hangman
 ## Documentation
 
 The `docs/masterclass/` folder — which lives on the
-[`masterclass_1` branch](https://github.com/CarlosRDeveloper/project_hangman/tree/masterclass_1/docs/masterclass)
+[`masterclass_1` branch](https://github.com/cracosta37/project_hangman/tree/masterclass_1/docs/masterclass)
 and is not part of `main` — contains the educational reference that this
 codebase implements: a six-section masterclass with worked examples taken
 from this very project:
 
 | Section | Topic |
 |---|---|
-| [`section_1.md`](https://github.com/CarlosRDeveloper/project_hangman/blob/masterclass_1/docs/masterclass/section_1.md) | Software Architecture & Paradigms (MVC, SoC, DI, interfaces) |
-| [`section_2.md`](https://github.com/CarlosRDeveloper/project_hangman/blob/masterclass_1/docs/masterclass/section_2.md) | OOP Principles (encapsulation, abstraction, SRP, cohesion/coupling) |
-| [`section_3.md`](https://github.com/CarlosRDeveloper/project_hangman/blob/masterclass_1/docs/masterclass/section_3.md) | Design Patterns (Repository, Factory Method, State Management) |
-| [`section_4.md`](https://github.com/CarlosRDeveloper/project_hangman/blob/masterclass_1/docs/masterclass/section_4.md) | Data Handling & Input Processing (unicode, validation, no-repeat, config) |
-| [`section_5.md`](https://github.com/CarlosRDeveloper/project_hangman/blob/masterclass_1/docs/masterclass/section_5.md) | Testing & Pytest (fixtures, parametrization, mocking, exceptions, integration) |
-| [`section_6.md`](https://github.com/CarlosRDeveloper/project_hangman/blob/masterclass_1/docs/masterclass/section_6.md) | Python Best Practices (type hints, pathlib, getpass, interrupts) |
-| [`_study_guide.md`](https://github.com/CarlosRDeveloper/project_hangman/blob/masterclass_1/docs/masterclass/_study_guide.md) | Condensed study guide covering all six sections |
+| [`section_1.md`](https://github.com/cracosta37/project_hangman/blob/masterclass_1/docs/masterclass/section_1.md) | Software Architecture & Paradigms (MVC, SoC, DI, interfaces) |
+| [`section_2.md`](https://github.com/cracosta37/project_hangman/blob/masterclass_1/docs/masterclass/section_2.md) | OOP Principles (encapsulation, abstraction, SRP, cohesion/coupling) |
+| [`section_3.md`](https://github.com/cracosta37/project_hangman/blob/masterclass_1/docs/masterclass/section_3.md) | Design Patterns (Repository, Factory Method, State Management) |
+| [`section_4.md`](https://github.com/cracosta37/project_hangman/blob/masterclass_1/docs/masterclass/section_4.md) | Data Handling & Input Processing (unicode, validation, no-repeat, config) |
+| [`section_5.md`](https://github.com/cracosta37/project_hangman/blob/masterclass_1/docs/masterclass/section_5.md) | Testing & Pytest (fixtures, parametrization, mocking, exceptions, integration) |
+| [`section_6.md`](https://github.com/cracosta37/project_hangman/blob/masterclass_1/docs/masterclass/section_6.md) | Python Best Practices (type hints, pathlib, getpass, interrupts) |
+| [`_study_guide.md`](https://github.com/cracosta37/project_hangman/blob/masterclass_1/docs/masterclass/_study_guide.md) | Condensed study guide covering all six sections |
