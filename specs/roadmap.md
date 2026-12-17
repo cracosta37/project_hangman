@@ -26,6 +26,7 @@ document.
 - [ ] **CI pipeline** — GitHub Actions running `pytest`, `mypy`, and `ruff` on push/PR
 - [ ] **Selectable word bank** — wire up `word_bank_long.json` (CLI flag or config)
 - [ ] **Configuration externalization** — move the word-bank path and `MAX_HEALTH` into a config file
+- [ ] **Show used letters** — display the set of already-guessed letters in the console view
 - [ ] **License** — add a `LICENSE` file
 
 ## 3. Later (v2.x)
@@ -35,3 +36,4 @@ document.
 - [ ] **Richer word banks** — more entries, per-difficulty tuning, categories
 - [ ] **Internationalization** — first-class support for accented alphabets (the non-normalized mode already accepts `Ñ Á É Í Ó Ú Ü Ç`)
 - [ ] **Game variants** — timed rounds, scoring rules, team play
+- [ ] **Windows app** — bundle the console game into a standalone `.exe` (e.g. PyInstaller) for non-developer users
