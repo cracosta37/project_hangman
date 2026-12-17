@@ -8,6 +8,8 @@ class Player:
         self.hangman_states: list[str] = hangman_states
 
     def lose_health(self) -> bool:
+        """Lose one health point. Returns True only if this hit eliminates the player."""
+
         previous = self.health
         self.health = max(0, self.health - 1)
         return previous > 0 and self.health == 0
@@ -20,4 +22,5 @@ class Player:
 
     def current_hangman_state(self) -> str:
         """Return the hangman figure for the player's current health."""
+        
         return self.hangman_states[self.health]

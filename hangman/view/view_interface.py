@@ -1,5 +1,9 @@
 class View:
-    """Abstract interface for user interaction."""
+    """Abstract interface for user interaction.
+
+    Deliberately not an ABC: any object exposing these 9 methods satisfies
+    the contract (duck typing), even without inheriting from this class.
+    """
 
     def display(self, message: str) -> None:
         raise NotImplementedError

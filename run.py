@@ -9,10 +9,12 @@ BASE_DIR = Path(__file__).resolve().parent
 
 
 def run() -> None:
-        view = ConsoleView()
-        word_repo = WordRepository(BASE_DIR / "hangman" / "data" / "word_bank.json")
-        controller = GameController(view=view, constants_module=constants, word_repo=word_repo)
-        controller.start()
+    """Composition root: wire the concrete dependencies and start the game."""
+    
+    view = ConsoleView()
+    word_repo = WordRepository(BASE_DIR / "hangman" / "data" / "word_bank.json")
+    controller = GameController(view=view, constants_module=constants, word_repo=word_repo)
+    controller.start()
 
 
 if __name__ == "__main__":

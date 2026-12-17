@@ -21,6 +21,9 @@ class Game:
         self.remaining_spaces: int = 0
         self.is_phrase: bool = False
 
+        # When normalization is off, accented letters are first-class and must
+        # be guessable, so they join the pool of remaining letters. The set of
+        # supported accented letters is fixed (see README / specs).
         if self.normalize_input:
             base_letters = string.ascii_uppercase
         else:
@@ -74,7 +77,10 @@ class Game:
         Reset all game state except the existing players.
         Players keep their names; their health is restored.
         """
-        # Normalize letters depending on the original setting
+
+        # Rebuild the letter pool with the original normalization setting
+        # (must stay in sync with __init__: accented letters are guessable
+        # only when normalization is disabled).        
         if self.normalize_input:
             base_letters = string.ascii_uppercase
         else:
@@ -125,6 +131,13 @@ class Game:
     # ---------------------------
 
     def guess_letter(self, player_index: int, raw_letter: str) -> dict[str, Any]:
+        """Process a single-letter guess.
+
+        The "repeat" flag marks recoverable errors (invalid input or an
+        already-used letter) that the controller should retry; errors without
+        it (bad index, eliminated player) are non-recoverable.
+        """
+
         if player_index < 0 or player_index >= len(self.players):
             return {"ok": False, "repeat": False, "error": "Invalid player index."}
 
@@ -198,6 +211,8 @@ class Game:
     # ---------------------------
 
     def guess_word(self, player_index: int, raw_guess: str) -> dict[str, Any]:
+        """Process a full-word/phrase guess. Same "repeat" contract as guess_letter()."""
+        
         if player_index < 0 or player_index >= len(self.players):
             return {"ok": False, "repeat": False, "error": "Invalid player index."}
 
