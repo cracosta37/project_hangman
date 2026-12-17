@@ -12,10 +12,12 @@ The project SHALL serve two purposes at once:
    multiple players, manual or automatic word selection, difficulty levels,
    and clean, interrupt-safe console interaction.
 2. **A reference implementation.** A codebase that demonstrates, in working
-   code, the object-oriented principles and engineering practices documented
-   in `docs/masterclass` (on the `masterclass_1` branch): MVC, dependency
-   injection, the Repository pattern, encapsulation, and a serious
-   pytest-based test suite.
+   code, the design goals documented in `design-principles.md` — the design
+   paradigms, OOP concepts, design patterns, and architectural principles
+   the project commits to, now and in subsequent stages (e.g. MVC,
+   dependency injection, the Repository pattern, encapsulation, and a
+   serious pytest-based test suite). The educational exposition of these
+   goals lives in `docs/masterclass` (on the `masterclass_1` branch).
 
 ## 2. Target audience
 

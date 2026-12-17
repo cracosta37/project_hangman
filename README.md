@@ -156,6 +156,7 @@ project_hangman/
 │       └── test_run.py
 ├── specs/
 │   ├── mission.md
+│   ├── design-principles.md
 │   ├── tech-stack.md
 │   └── roadmap.md
 └── docs/                           # masterclass_1 branch only (see Documentation)
